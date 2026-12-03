@@ -9,6 +9,11 @@ listing every conversation in your **Recents** sidebar with a checkbox next
 to it, so you can tick the ones you don't want and delete them all in one
 pass — instead of hunting down and trashing chats one at a time.
 
+> **Want everything gone?** You don't need this tool: chatgpt.com's own
+> **Settings → Data controls → Delete all chats** wipes your whole history in
+> one click. ChatGPT_Cleaner is for when you want to **pick which** chats to
+> delete and keep the rest.
+
 ## Usage
 
 1. Log in to [chatgpt.com](https://chatgpt.com) in your browser.
