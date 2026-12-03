@@ -26,7 +26,12 @@ chatgpt.com tab; the bookmarklet just saves you opening the console.
 A *bookmarklet* is a bookmark whose address is JavaScript instead of a web
 page: clicking it runs that code in the tab you're looking at.
 
-**One-time setup:**
+**One-time setup (easiest):** from a local clone, run
+`open browser/install.html` and drag the green **ChatGPT Cleaner** button
+onto your bookmarks bar. (It has to be opened from a clone: GitHub won't
+render a page or a link that contains JavaScript.)
+
+**Or set it up by hand:**
 
 1. Copy the contents of
    [`browser/chatgpt-cleaner.bookmarklet.txt`](browser/chatgpt-cleaner.bookmarklet.txt)
@@ -117,7 +122,8 @@ a separate client trying to prove itself, so there's no challenge to fail.
 browser/
   chatgpt-cleaner.console.js   The entire tool: paste into the console
   chatgpt-cleaner.bookmarklet.txt  The same code as a javascript: bookmark (generated)
-  make-bookmarklet.py          Regenerates the bookmarklet from the console script
+  install.html                 Local page: drag a button to your bookmarks bar (generated)
+  make-bookmarklet.py          Regenerates both from the console script
 ```
 
 ## License

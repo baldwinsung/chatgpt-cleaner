@@ -10,7 +10,8 @@ the console, tick conversations in the panel it injects, confirm, done.
 Everything lives in `browser/chatgpt-cleaner.console.js` — a dependency-free
 IIFE meant to be opened, read, and pasted directly. The same code also ships
 as a one-click bookmarklet, `browser/chatgpt-cleaner.bookmarklet.txt`,
-generated from the console script by `browser/make-bookmarklet.py`.
+and a drag-to-install page, `browser/install.html`, both generated from the
+console script by `browser/make-bookmarklet.py`.
 
 ## Why a console script, not a standalone program
 
@@ -72,8 +73,10 @@ shape of these responses before assuming a bug here.
   package, no second file to load at runtime.
 - `chatgpt-cleaner.console.js` is the source of truth. After any edit to it,
   run `python3 browser/make-bookmarklet.py` and commit the regenerated
-  `.bookmarklet.txt` with it (`--check` exits 1 if it's stale). Never edit
-  the `.txt` by hand.
+  `.bookmarklet.txt` and `install.html` with it (`--check` exits 1 if
+  either is stale). Never edit either by hand; change the template in the
+  script instead. `install.html` is opened locally from a clone, not hosted
+  anywhere.
 - The bookmarklet is something the user clicks, so it doesn't conflict with
   the "no browser automation" rule above. Chrome and Firefox let
   bookmarklets run even under chatgpt.com's strict CSP (`script-src` with a
