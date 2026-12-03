@@ -69,10 +69,12 @@ holds its own copy of the code.
 
 | Control | Action |
 |---|---|
+| **Filter by title** box | Show only conversations whose title contains the text (any case) |
 | Checkbox next to a conversation | Toggle it |
-| **Select all** / **Select none** | Bulk-toggle everything currently loaded |
+| **Select all** | Tick every conversation the filter is showing |
+| **Select none** | Untick everything, shown or not |
 | **Refresh** | Reload the list from chatgpt.com |
-| **Delete selected** | Confirm, then delete every ticked conversation |
+| **Delete selected** | Confirm, then delete every ticked conversation (the prompt says how many are hidden by the filter) |
 | **×** (top-right) | Close the panel |
 
 Re-running the script (click the bookmark or paste it again) removes the old panel and starts

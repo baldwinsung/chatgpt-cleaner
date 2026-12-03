@@ -58,7 +58,10 @@ shape of these responses before assuming a bug here.
   inline styles (no stylesheet needed; CSSOM styles aren't subject to
   the page's CSP). `renderList`/`renderSummary` re-render from `state` on every
   change — no framework, it's small enough not to need one.
-- **State** — `state.accessToken` / `conversations` / `selected`, plain
+- **Filter** — `state.filter` (lower-cased substring); `visibleConversations()`
+  drives the list and "Select all". Selections persist while filtered, so
+  the delete confirm reports how many ticked items are hidden.
+- **State** — `state.accessToken` / `conversations` / `selected` / `filter`, plain
   object/Set inside the IIFE. Re-pasting the script removes any existing
   panel first, so re-running is always safe.
 

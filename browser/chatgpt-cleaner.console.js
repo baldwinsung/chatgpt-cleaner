@@ -38,6 +38,7 @@
     accessToken: null,
     conversations: [],
     selected: new Set(),
+    filter: "",
   };
 
   // ---- networking --------------------------------------------------------
@@ -129,6 +130,10 @@
       <button id="cgc-close" style="background:none;border:none;color:#ececf1;cursor:pointer;font-size:16px;line-height:1;">&times;</button>
     </div>
     <div id="cgc-summary" style="padding:8px 12px;color:#acacbe;">Loading recents&hellip;</div>
+    <div style="padding:0 12px 8px;">
+      <input id="cgc-filter" type="search" placeholder="Filter by title&hellip;" autocomplete="off"
+        style="width:100%;box-sizing:border-box;background:#343541;color:#ececf1;border:1px solid #4d4d4f;border-radius:6px;padding:5px 8px;font:inherit;">
+    </div>
     <div id="cgc-list" style="overflow-y:auto;flex:1;padding:0 4px;"></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid #4d4d4f;">
       <button id="cgc-all">Select all</button>
@@ -155,10 +160,20 @@
   const summaryEl = panel.querySelector("#cgc-summary");
   const listEl = panel.querySelector("#cgc-list");
   const deleteBtn = panel.querySelector("#cgc-delete");
+  const filterEl = panel.querySelector("#cgc-filter");
+
+  filterEl.oninput = () => {
+    state.filter = filterEl.value.trim().toLowerCase();
+    renderList();
+  };
+  // Keep keystrokes in the filter box: chatgpt.com sends stray typing to
+  // its own prompt box.
+  filterEl.addEventListener("keydown", (e) => e.stopPropagation());
 
   panel.querySelector("#cgc-close").onclick = () => panel.remove();
+  // "Select all" only ticks what the filter is showing.
   panel.querySelector("#cgc-all").onclick = () => {
-    state.conversations.forEach((c) => state.selected.add(c.id));
+    visibleConversations().forEach((c) => state.selected.add(c.id));
     renderList();
   };
   panel.querySelector("#cgc-none").onclick = () => {
@@ -168,8 +183,15 @@
   panel.querySelector("#cgc-refresh").onclick = () => load();
   deleteBtn.onclick = onDeleteClick;
 
+  function visibleConversations() {
+    if (!state.filter) return state.conversations;
+    return state.conversations.filter((c) => c.title.toLowerCase().includes(state.filter));
+  }
+
   function summaryText() {
-    return `${state.conversations.length} recent(s) — ${state.selected.size} selected`;
+    const total = state.conversations.length;
+    const shown = state.filter ? ` — ${visibleConversations().length} match` : "";
+    return `${total} recent(s)${shown} — ${state.selected.size} selected`;
   }
 
   function renderSummary(text) {
@@ -178,7 +200,7 @@
 
   function renderList() {
     listEl.innerHTML = "";
-    for (const c of state.conversations) {
+    for (const c of visibleConversations()) {
       const row = document.createElement("label");
       Object.assign(row.style, {
         display: "flex",
@@ -237,9 +259,12 @@
       renderSummary(`${summaryText()} — nothing selected`);
       return;
     }
+    const shownIds = new Set(visibleConversations().map((c) => c.id));
+    const hidden = ids.filter((id) => !shownIds.has(id)).length;
     const ok = confirm(
-      `Delete ${ids.length} conversation(s)? This makes the same call as the sidebar's ` +
-        "trash icon and cannot be undone."
+      `Delete ${ids.length} conversation(s)` +
+        (hidden ? ` (${hidden} of them hidden by the current filter)` : "") +
+        "? This makes the same call as the sidebar's trash icon and cannot be undone."
     );
     if (!ok) return;
 
