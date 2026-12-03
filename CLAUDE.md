@@ -85,3 +85,10 @@ shape of these responses before assuming a bug here.
   bookmarklets run even under chatgpt.com's strict CSP (`script-src` with a
   nonce, no `'unsafe-inline'`); if a browser ever blocks it, the console
   paste still works.
+- The screenshot (`screenshots/chatgpt-cleaner.png`, also used as
+  `images/chatgpt-cleaner.png` in the `baldwinsung/baldwinsung` profile
+  repo) is rendered by `tools/screenshot/shot.sh`: the real console script
+  against a mock backend in headless Chromium. Re-run it after UI changes
+  and copy the PNG to both places. Keep the made-up titles neutral and
+  everyday: the user had "Explain BGP route reflectors" and "Rewrite cover
+  letter intro" removed as odd for a public screenshot.

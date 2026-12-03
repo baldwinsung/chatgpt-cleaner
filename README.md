@@ -126,6 +126,8 @@ browser/
   chatgpt-cleaner.bookmarklet.txt  The same code as a javascript: bookmark (generated)
   install.html                 Local page: drag a button to your bookmarks bar (generated)
   make-bookmarklet.py          Regenerates both from the console script
+tools/screenshot/
+  shot.sh                      Re-renders the screenshot against a mock backend
 ```
 
 ## License
