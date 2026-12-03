@@ -8,7 +8,9 @@ ChatGPT_Cleaner is a single browser-console script for bulk-deleting entries
 from a user's chatgpt.com conversation history ("Recents"): paste it into
 the console, tick conversations in the panel it injects, confirm, done.
 Everything lives in `browser/chatgpt-cleaner.console.js` — a dependency-free
-IIFE with no build step, meant to be opened, read, and pasted directly.
+IIFE meant to be opened, read, and pasted directly. The same code also ships
+as a one-click bookmarklet, `browser/chatgpt-cleaner.bookmarklet.txt`,
+generated from the console script by `browser/make-bookmarklet.py`.
 
 ## Why a console script, not a standalone program
 
@@ -52,8 +54,8 @@ shape of these responses before assuming a bug here.
   `deleteConversation`) — thin `fetch()` wrappers, relative URLs so they
   resolve against whatever chatgpt.com origin the tab is on.
 - **UI** — a hand-built floating panel injected into `document.body` with
-  inline styles (no stylesheet needed; the console is exempt from the
-  page's CSP). `renderList`/`renderSummary` re-render from `state` on every
+  inline styles (no stylesheet needed; CSSOM styles aren't subject to
+  the page's CSP). `renderList`/`renderSummary` re-render from `state` on every
   change — no framework, it's small enough not to need one.
 - **State** — `state.accessToken` / `conversations` / `selected`, plain
   object/Set inside the IIFE. Re-pasting the script removes any existing
@@ -66,5 +68,14 @@ shape of these responses before assuming a bug here.
 - Deletion is a soft-delete (`is_visible: false`), matching chatgpt.com's
   own "Delete" action — don't switch endpoints without checking that still
   holds.
-- Keep this dependency-free and copy-paste-able: one file, no build step,
-  no npm package, no second file to load.
+- Keep this dependency-free and copy-paste-able: one source file, no npm
+  package, no second file to load at runtime.
+- `chatgpt-cleaner.console.js` is the source of truth. After any edit to it,
+  run `python3 browser/make-bookmarklet.py` and commit the regenerated
+  `.bookmarklet.txt` with it (`--check` exits 1 if it's stale). Never edit
+  the `.txt` by hand.
+- The bookmarklet is something the user clicks, so it doesn't conflict with
+  the "no browser automation" rule above. Chrome and Firefox let
+  bookmarklets run even under chatgpt.com's strict CSP (`script-src` with a
+  nonce, no `'unsafe-inline'`); if a browser ever blocks it, the console
+  paste still works.

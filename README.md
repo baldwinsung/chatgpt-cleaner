@@ -18,6 +18,36 @@ pass — instead of hunting down and trashing chats one at a time.
 
 ## Usage
 
+There are two ways to run it. Both run the exact same code in your
+chatgpt.com tab; the bookmarklet just saves you opening the console.
+
+### Option A — bookmarklet (one click)
+
+A *bookmarklet* is a bookmark whose address is JavaScript instead of a web
+page: clicking it runs that code in the tab you're looking at.
+
+**One-time setup:**
+
+1. Copy the contents of
+   [`browser/chatgpt-cleaner.bookmarklet.txt`](browser/chatgpt-cleaner.bookmarklet.txt)
+   (one long line starting with `javascript:`). From a local clone:
+   `pbcopy < browser/chatgpt-cleaner.bookmarklet.txt`.
+2. Make a bookmark and replace its address with what you copied:
+   - **Safari:** bookmark any page (`⌘D`), then Bookmarks ▸ Edit Bookmarks,
+     right-click it ▸ **Edit Address…**, paste, and rename it
+     "ChatGPT Cleaner".
+   - **Chrome/Edge:** Bookmark manager (`⌘⌥B`) ▸ ⋮ ▸ **Add new bookmark**,
+     name it "ChatGPT Cleaner", paste into **URL**.
+   - **Firefox:** right-click the bookmarks toolbar ▸ **Add Bookmark…**,
+     paste into **URL**.
+
+**Each time:** open [chatgpt.com](https://chatgpt.com) (logged in), click
+the **ChatGPT Cleaner** bookmark, and the panel appears. When the project
+is updated, repeat the setup to pick up the new version — the bookmark
+holds its own copy of the code.
+
+### Option B — paste into the console
+
 1. Log in to [chatgpt.com](https://chatgpt.com) in your browser.
 2. Open the JavaScript console:
    - **Safari:** `⌘⌥C`. *(First time only: Safari ▸ Settings ▸ Advanced ▸
@@ -30,6 +60,8 @@ pass — instead of hunting down and trashing chats one at a time.
    top-right corner, listing your recents with checkboxes.
 5. Tick the conversations you want gone, click **Delete selected**, confirm.
 
+### The panel
+
 | Control | Action |
 |---|---|
 | Checkbox next to a conversation | Toggle it |
@@ -38,7 +70,7 @@ pass — instead of hunting down and trashing chats one at a time.
 | **Delete selected** | Confirm, then delete every ticked conversation |
 | **×** (top-right) | Close the panel |
 
-Re-running the script (paste it again) removes the old panel and starts
+Re-running the script (click the bookmark or paste it again) removes the old panel and starts
 fresh — the panel doesn't survive a page reload. Deleting matches exactly
 what the trash icon in the chatgpt.com sidebar does — it cannot be undone
 from this tool.
@@ -84,6 +116,8 @@ a separate client trying to prove itself, so there's no challenge to fail.
 ```
 browser/
   chatgpt-cleaner.console.js   The entire tool: paste into the console
+  chatgpt-cleaner.bookmarklet.txt  The same code as a javascript: bookmark (generated)
+  make-bookmarklet.py          Regenerates the bookmarklet from the console script
 ```
 
 ## License
