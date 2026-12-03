@@ -14,6 +14,8 @@ pass — instead of hunting down and trashing chats one at a time.
 > one click. ChatGPT_Cleaner is for when you want to **pick which** chats to
 > delete and keep the rest.
 
+<img src="screenshots/chatgpt-cleaner.png" width="380" alt="The cleaner panel listing recent conversations with checkboxes (made-up titles)">
+
 ## Usage
 
 1. Log in to [chatgpt.com](https://chatgpt.com) in your browser.
